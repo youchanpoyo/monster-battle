@@ -83,7 +83,7 @@ header h3{flex:1;text-align:center;font-size:min(5dvmax,22px)}
 .battle{background-size:cover;background-position:center}
 .battle:before{background:#1016203b}
 .battle canvas{height:auto;max-width:64dvmin;}
-#hit{position:absolute;width:min(40dvmax,30dvmin);pointer-events:none}
+.hit{position:absolute;width:min(40dvmax,30dvmin);pointer-events:none}
 .birth,.victory{background:repeating-conic-gradient(#fff1 0deg 9deg,transparent 9deg 18deg),radial-gradient(#ffeaa8,#ed952e 50%,#af3021)}
 .birth:has(.shake){background:radial-gradient(white,#ffe996 30%,#e5832b 80%)}
 .shake{width:min(60dvmax,34dvmin);animation:shake .22s infinite alternate,glow 2.2s both}
@@ -112,7 +112,7 @@ input{max-width:100%;user-select:text}
 pre{font:14px/1.7 sans-serif;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-width:650px;max-height:60dvmin;overflow:auto;user-select:text}
 .history h3{font-size:min(4.3dvmax,20px)}
 output{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#132539ed;border:1px solid #f8ce72;border-radius:30px;padding:10px 16px;font-size:14px;white-space:nowrap;pointer-events:none}
-.battle #hit{top:50%;translate:-50% -50%;max-height:42dvmin;object-fit:contain}
+.battle .hit{top:50%;translate:-50% -50%;max-height:42dvmin;object-fit:contain}
 .confetti{position:absolute;top:-18px;pointer-events:none;width:8px;height:14px;z-index:2;border-radius:2px}
 .award{display:flex;align-items:center;justify-content:center;gap:12px;transform:rotate(-4deg)}
 .cup{width:min(15dvmax,10dvmin);filter:drop-shadow(0 3px #6e3912)}
@@ -424,6 +424,29 @@ function layout(r,rig,{pose=null,overrides={}}={}){
 function trans(row,t,mode,head,scatter=0){let s=Math.sin(2*Math.PI*t),theta=2*Math.PI*t,dy=0,dx=0,ang=0,sx=1,sy=1,alpha=row.alpha,white=0;
  if(mode===0){dy=row.cat==='FLOAT'?3*s:0;ang=['ARM','TAIL'].includes(row.cat)?3*s:0}
  if(mode===1){ang=['ARM','HEAD'].includes(row.cat)?360*t:row.cat==='LEG'?25*s:row.cat==='TAIL'?18*s:0;if(row.flip)ang=-ang}
+ // Battle moves pivot at individual joints. BODY always keeps its orientation.
+ if(mode>=9&&mode<=12){
+   const near=row.slot?.endsWith('Near')??false
+   const arc=Math.sin(Math.PI*t)
+   const turn=360*t
+   const sweep=arc*arc
+   const nod=mode===11?turn:mode===12?32*s:18*s
+   if(row.cat==='ARM'){
+     if(mode===9||mode===12)ang=near?-turn:turn
+     else ang=(near?-1:1)*s*65
+   }
+   if(row.cat==='LEG')ang=mode===10&&near?-turn:(near?-1:1)*s*(mode===10?48:19)
+   if(row.cat==='HEAD')ang=nod
+   if(row.cat==='CROWN'&&!row.free&&head){
+     const a=nod*Math.PI/180,x=row.x-head.x,y=row.y-head.y
+     dx=x*Math.cos(a)-y*Math.sin(a)-x
+     dy=x*Math.sin(a)+y*Math.cos(a)-y
+     ang=nod
+   }
+   if(row.cat==='TAIL')ang=mode===12?turn:s*(mode===10?49:30)
+   if(row.cat==='BACK')ang=row.free?turn:(near?1:-1)*s*24
+   if(row.cat==='FLOAT'){ang=mode===12?-turn:32*s;dx=20*sweep;dy=-9*s}
+ }
  if(mode===2){sx=1+.14*s;sy=1-.11*s}
  if(mode===5){let f=Math.max(0,(t-.16)/.84),a=(scatter*(1+row.z)+row.z*2.399963+row.id.charCodeAt(row.id.length-1))%(Math.PI*2);dx=Math.cos(a)*f*100;dy=Math.sin(a)*f*80-28*f;ang=(row.z%2?1:-1)*f*190;alpha*=1-f;white=Math.min(1,t*6)}
  if(mode===8&&row.cat==='FLOAT'){dx=23*Math.cos(theta);dy=14*Math.sin(theta)}
@@ -844,31 +867,41 @@ async function thumbnail(canvas,m,catalog){
 // Visual timing is independent of the saved outcome.
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const pick=a=>a[Math.floor(Math.random()*a.length)]
+// Each fighter has its own clock. Short moves chain before the other fighter
+// recovers. Shared rush windows deliberately produce simultaneous impacts.
 function choreography(){
-  const beats=[0,1.34,2.25,3.14,4.42,5.51,6.23,7.06,8.38,9.04,10]
-  const spins=[pick([0,2]),pick([3,5]),pick([6,8]),9]
   const first=Math.random()<.5?0:1
-  return beats.slice(1).map((end,i)=>({
-    start:beats[i],end,side:(first+i)%2,
-    mode:reduced()?0:spins.includes(i)?7:pick([1,2,3,6,8]),
-    reach:reduced()?13:42+Math.random()*9,
-    rotation:Math.floor(Math.random()*360)
-  }))
+  const quiet=reduced()
+  const patterns=[
+    [0,.51,.97,1.49,2.21,2.70,3.18,3.81,4.34,4.85,5.45,6.09,6.55,7.02,7.70,8.21,8.67,9.12,10],
+    [.32,1.03,1.47,1.91,2.32,3.01,3.61,4.13,4.85,5.41,5.84,6.29,6.91,7.35,7.93,8.33,8.74,9.12,10]
+  ]
+  return patterns.map((_,side)=>{
+    const starts=patterns[side^first]
+    const chain=quiet?[side*.45,1.75,3.5,5.25,7,8.75,10]:starts
+    return chain.slice(1).map((end,i)=>({
+      start:chain[i],end,side,
+      mode:quiet?0:i===chain.length-2?12:i%5===0?9:i%5===2?10:pick([9,10,11,12]),
+      reach:quiet?12:18+Math.random()*11,
+      high:Math.random()>.5,
+      rotation:Math.floor(Math.random()*360)
+    }))
+  })
 }
 function strike(beat,t){
-  const p=(t-beat.start)/(beat.end-beat.start)
-  const progress=Math.max(0,Math.min(1,p))
+  if(!beat)return {progress:0,advance:0,lift:0,recoil:0,impact:0,shake:0}
+  const progress=(t-beat.start)/(beat.end-beat.start)
   const approach=Math.sin(progress*Math.PI)
-  const hit=Math.min(1,Math.max(0,(progress-.46)*3.5))
-  const recoil=Math.sin(hit*Math.PI)
+  const hit=Math.min(1,Math.max(0,(progress-.38)*3.6))
+  const impact=Math.sin(hit*Math.PI)
+  const calm=beat.mode===0
   return {
     progress,
-    advance:beat.reach*approach**2.6,
-    lift:reduced()?0:approach**2*(beat.mode===7?9:3),
-    spin:Math.min(1,progress/.68),
-    recoil:reduced()?0:recoil*12,
-    impact:recoil,
-    shake:reduced()?0:recoil*Math.sin(hit*4*Math.PI)*3
+    advance:beat.reach*approach**2,
+    lift:calm?0:approach**2*(beat.mode===10?8:2),
+    recoil:calm?0:impact*6,
+    impact:hit===1?0:impact,
+    shake:calm?0:impact*Math.sin(hit*4*Math.PI)*2
   }
 }
 function celebrate(main,hall){
@@ -1258,51 +1291,52 @@ async function battle(){
   if(!state().pending) await save('start')
   const {winner,id}=state().pending
   const loser=state().active.indexOf(winner)===0?1:0
-  screen('battle',`<div class="pair"><img class="island" alt="" src="${sample(catalog.stages)}">${canvas('m0')}${canvas('m1')}</div><img id="hit" hidden>`,sample(catalog.arenas))
-  const fighters=[$('#m0'),$('#m1')],hit=$('#hit')
+  screen('battle',`<div class="pair"><img class="island" alt="" src="${sample(catalog.stages)}">${canvas('m0')}${canvas('m1')}</div><img class="hit" hidden><img class="hit" hidden>`,sample(catalog.arenas))
+  const fighters=[$('#m0'),$('#m1')],hits=main.querySelectorAll('.hit')
   const beats=choreography()
   const pair=$('.pair')
-  for(const move of beats){
+  for(const move of beats.flat()){
     move.effect=new Image()
     move.effect.src=sample(catalog.hits)
   }
   await new Promise((done,fail)=>{
     const start=performance.now()
-    let last=-1,heart=-1,exploded=false,spinMove
+    let heart=-1,exploded=false
     const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches
     function frame(now){
       try{
         const t=Math.max(0,(now-start)/1000)
         if(t>=10+countdownLength+2.5) return done()
-        const move=beats.find(beat=>beat.end>t)
-        if(move){
-          const {progress,advance,recoil,impact,shake,lift,spin}=strike(move,t)
-          if(move.mode===7 && spinMove!==move){
-            spinMove=move
-            music.sound('whoosh')
-          }
-          if(impact>0 && last!==move){
-            last=move
-            hit.src=move.effect.src
-            hit.style.rotate=move.rotation+'deg'
-            music.sound('hit',move.mode)
-          }
-          hit.hidden=impact===0
-          hit.style.opacity=impact
-          hit.style.transform='scale('+(.72+.55*impact)+')'
-          hit.style.left=move.side===0?'59%':'41%'
-          pair.style.transform='translateX('+shake+'px)'
+        if(t<10){
+          const moves=beats.map(chain=>chain.find(m=>m.start<=t&&t<m.end))
+          const strikes=moves.map(move=>strike(move,t))
+          const closing=Math.min(1,t/.45,(10-t)/.45)
+          pair.style.transform='translateX('+(strikes[0].shake-strikes[1].shake)+'px)'
           fighters.forEach((cv,i)=>{
-            const attack=i===move.side
-            const x=(attack?advance:-recoil)*(i?-1:1)
-            const y=attack?lift:quiet?0:impact*4
-            const tilt=quiet?0:(i?-1:1)*(attack?0:-impact*12)
-            cv.style.transform=`translate(${x}%,${-y}%) rotate(${tilt}deg)`
-            cv.style.zIndex=attack?'1':'0'
-            draws[i](cv,!!i,attack&&move.mode===7?spin:progress,attack?move.mode:0)
+            const move=moves[i],own=strikes[i],other=strikes[1-i],hit=hits[i]
+            if(move&&!move.started){
+              move.started=true
+              if(move.mode===12)music.sound('whoosh')
+            }
+            if(own.impact>0&&!move.landed){
+              move.landed=true
+              hit.src=move.effect.src
+              hit.style.rotate=move.rotation+'deg'
+              hit.style.top=move.high?'37%':'56%'
+              music.sound('hit',move.mode%5)
+            }
+            hit.hidden=own.impact===0
+            hit.style.opacity=own.impact*.87
+            hit.style.transform='scale('+(.62+.46*own.impact)+')'
+            hit.style.left=i?'40%':'60%'
+            const x=(own.advance+(quiet?0:9*closing)-other.recoil)*(i?-1:1)
+            const y=own.lift+(quiet?0:other.impact*3)
+            cv.style.transform=`translate(${x}%,${-y}%)`
+            cv.style.zIndex=own.advance>=other.advance?'1':'0'
+            draws[i](cv,!!i,own.progress,move?.mode??0)
           })
         }else{
-          hit.hidden=true
+          hits.forEach(hit=>hit.hidden=true)
           const u=t-10,dead=fighters[loser],alive=fighters[1-loser]
           const sinceBoom=u-countdownLength
           const beat=Math.floor(u/pulsePeriod)
