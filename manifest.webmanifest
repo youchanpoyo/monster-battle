@@ -1,0 +1,17 @@
+{
+  "name": "もんすたーばとる",
+  "short_name": "もんすたーばとる",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101c30",
+  "theme_color": "#132539",
+  "icons": [
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512"},
+    {"src": "mask-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
+  ]
+}

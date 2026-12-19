@@ -1,0 +1,82 @@
+# 素材クレジット・ライセンス
+公開リポジトリとオフラインゲームの配布物にこのファイルを含め、ゲーム内から閲覧可能にしてください。CC BY素材のクレジット、ライセンスURL、加工内容を保持し、追加の制限（DRM等）を課さないこと。ゲーム全体をCC BYにする必要はありません。NASAの名称・ロゴで推奨を示唆しないこと。
+## 採用素材ごとの表記
+- BG-BATTLE-001 — 古代競技場跡; Jarod Guest; Dimitrios Savva; https://polyhaven.com/a/kourion_stadium; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-002 — 熱帯密林; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/rainforest_trail; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-003 — 雪原; Sergej Majboroda; https://polyhaven.com/a/snow_field; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-004 — 荒野・砂漠; Greg Zaal; https://polyhaven.com/a/goegap; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-005 — 月面模擬実験施設; Greg Zaal; https://polyhaven.com/a/moon_lab; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-006 — 巨大倉庫; Sergej Majboroda; https://polyhaven.com/a/empty_warehouse_01; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-007 — 日本庭園; Greg Zaal; https://polyhaven.com/a/ninomaru_teien; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-008 — 屋根付き校庭; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/school_quad; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-009 — 家庭のキッチン; Greg Zaal; https://polyhaven.com/a/kiara_interior; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-010 — 格闘技ジム; Sergej Majboroda; https://polyhaven.com/a/wrestling_gym; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-011 — 屋内プール; Oliksiy Yakovlyev; https://polyhaven.com/a/indoor_pool; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-012 — 洞窟の入口; Andreas Mischok; https://polyhaven.com/a/forest_cave; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-013 — 干上がった湖; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/dry_cracked_lake; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-014 — 砂浜; Greg Zaal; Rico Cilliers; https://polyhaven.com/a/secluded_beach; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-015 — 採石場; Andreas Mischok; https://polyhaven.com/a/old_quarry_gerlingen; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-016 — 古城地下室; Andreas Mischok; https://polyhaven.com/a/castle_zavelstein_cellar; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-017 — サッカー場; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/suburban_soccer_park; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-018 — トレーニング施設; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/crossfit_gym; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-019 — 湖畔; Greg Zaal; https://polyhaven.com/a/lakeside; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-020 — 鋳造工場; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/industrial_workshop_foundry; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-021 — スケートパーク; Greg Zaal; https://polyhaven.com/a/skate_park; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-022 — 針葉樹林; Andreas Mischok; https://polyhaven.com/a/forest_slope; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-023 — 岩のある川; Greg Zaal; https://polyhaven.com/a/river_rocks; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-024 — 岩山の谷; Dario Barresi; https://polyhaven.com/a/valley_of_desolation; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-025 — 冬の湖畔; Alexander Scholten; https://polyhaven.com/a/frozen_lake; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-026 — ガラス張りの居室; Dario Barresi; https://polyhaven.com/a/glasshouse_interior; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-027 — 都市中庭; Greg Zaal; Rico Cilliers; https://polyhaven.com/a/urban_courtyard; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-028 — 乾いた荒野の道; Greg Zaal; James Ray Cock; https://polyhaven.com/a/goegap_road; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-029 — イベントホール; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/events_hall_interior; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP
+- BG-BATTLE-030 — 月面; NASA / Johnson Space Center; https://commons.wikimedia.org/wiki/File:Apollo_17,_station_6.jpg; PD-USGov-NASA (https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA); 加工: 月面パノラマから人物・車両のない4:3部分を切り出し、縮小、WebP（NASAの撮影用十字マーカーは残る）
+- BG-BATTLE-031 — 火山・溶岩原; Gerda Arendt; https://commons.wikimedia.org/wiki/File:Cumbre_Vieja_volcano_across_lava_field,_La_Palma.jpg; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 4:3縮小、WebP
+- BG-BATTLE-032 — 海中・サンゴ礁; Julie Bedford / NOAA PA; https://commons.wikimedia.org/wiki/File:Reef4436_-_Flickr_-_NOAA_Photo_Library.jpg; CC-BY-2.0 (https://creativecommons.org/licenses/by/2.0/); 加工: 上部の海中空間を優先して4:3トリミング、縮小、WebP
+- BG-UI-001 — クリエイト・誕生; Sergej Majboroda; https://polyhaven.com/a/neon_photostudio; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP、縦3:4切り出し・ぼかし・暗化（文字重ね用）
+- BG-UI-002 — 歴代一覧・友達コード; Grzegorz Wronkowski; https://polyhaven.com/a/white_home_studio; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=0°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP、縦3:4切り出し・ぼかし・暗化（文字重ね用）
+- BG-UI-003 — 通常勝利・殿堂演出; Dimitrios Savva; Jarod Guest; https://polyhaven.com/a/events_hall_interior; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=90°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP、縦3:4切り出し・ぼかし・暗化（文字重ね用）
+- BG-UI-004 — 控え室・殿堂一覧; Sergej Majboroda; https://polyhaven.com/a/photo_studio_loft_hall; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: HDRI 2K→トーン変換、透視投影 yaw=180°, pitch=-5°, 水平FOV100°、階調・彩度補正、WebP、縦3:4切り出し・ぼかし・暗化（文字重ね用）
+- FX-HIT-001 — 衝撃リング; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 circle_02.png を #66dfff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-002 — 二重衝撃波; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 circle_03.png を #ffc870 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-003 — 白光; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 circle_05.png を #fff5ce に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-004 — 土煙; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 dirt_01.png を #d5ae78 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-005 — 破片; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 dirt_02.png を #cf9272 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-006 — 爆発; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 fire_01.png を #ffb24f に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-007 — 炎の揺らぎ; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 flame_03.png を #ff7655 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-008 — 閃光; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 flare_01.png を #fff9ce に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-009 — 光の波紋; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 light_03.png を #72d9f8 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-010 — 魔法陣; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 magic_01.png を #ae94ff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-011 — 魔法の衝撃; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 magic_03.png を #aab7ff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-012 — 魔力の光; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 magic_05.png を #f99fff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-013 — 火球; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 muzzle_02.png を #ffb255 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-014 — ひっかき; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 scratch_01.png を #f5f7ff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-015 — 横なぎ; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 slash_01.png を #8dfff0 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-016 — 縦なぎ; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 slash_03.png を #c7eeff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-017 — 小煙; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 smoke_03.png を #c6bcae に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-018 — 大煙; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 smoke_05.png を #b8c6d8 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-019 — 放電; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 spark_02.png を #c0e7ff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-020 — 稲妻; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 spark_04.png を #e0abff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-021 — 電撃線; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 spark_07.png を #87c5ff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-022 — 星の衝撃; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 star_07.png を #ffdd66 に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-023 — 大きな星光; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 star_09.png を #fff4ac に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-024 — 高速軌跡; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 trace_06.png を #a2dbff に着色、アルファ維持、256px縮小、WebP
+- FX-HIT-025 — 旋風; Kenney Vleugels; https://kenney.nl/assets/particle-pack; CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 加工: 原本 twirl_02.png を #6ce8d4 に着色、アルファ維持、256px縮小、WebP
+- UI-ICON-001 — 檻; Delapouite; https://game-icons.net/1x1/delapouite/cage.html; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/); 加工: cage: 背景黒パス除去、アイコン色#e1e8ee、256pxラスタ化、WebP
+- UI-ICON-002 — 扉; Delapouite; https://game-icons.net/1x1/delapouite/door.html; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/); 加工: door: 背景黒パス除去、アイコン色#e1e8ee、256pxラスタ化、WebP
+- UI-ICON-003 — 勝利バッジ; Lorc; https://game-icons.net/1x1/lorc/medal.html; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/); 加工: medal: 背景黒パス除去、アイコン色#ffd166、256pxラスタ化、WebP
+- UI-ICON-004 — トロフィー; Lorc; https://game-icons.net/1x1/lorc/trophy.html; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/); 加工: trophy: 背景黒パス除去、アイコン色#ffcf58、256pxラスタ化、WebP
+- UI-ICON-005 — 王冠; Lorc; https://game-icons.net/1x1/lorc/crown.html; CC-BY-3.0 (https://creativecommons.org/licenses/by/3.0/); 加工: crown: 背景黒パス除去、アイコン色#ffdf77、256pxラスタ化、WebP
+
+## 配布元の共通規定
+- Poly Haven: https://polyhaven.com/license （CC0）
+- Kenney particle pack: https://github.com/Calinou/kenney-particle-pack/blob/master/LICENSE.txt （CC0）
+- Game-icons.net: https://game-icons.net/about.html （個別CC BY 3.0）
+- NOAA写真の個別ライセンスは出典ページ参照。
+## CC BY 原題と必須表示（ゲーム内クレジットへ転記可）
+- “Reef4436 - Flickr - NOAA Photo Library.jpg” — Julie Bedford / NOAA PA; https://commons.wikimedia.org/wiki/File:Reef4436_-_Flickr_-_NOAA_Photo_Library.jpg ; CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ ; cropped, resized and converted to WebP.
+- “Cage” — Delapouite; https://game-icons.net/1x1/delapouite/cage.html ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ; removed background, recolored, rasterized to WebP.
+- “Door” — Delapouite; https://game-icons.net/1x1/delapouite/door.html ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ; removed background, recolored, rasterized to WebP.
+- “Medal” — Lorc; https://game-icons.net/1x1/lorc/medal.html ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ; removed background, recolored, rasterized to WebP.
+- “Trophy” — Lorc; https://game-icons.net/1x1/lorc/trophy.html ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ; removed background, recolored, rasterized to WebP.
+- “Crown” — Lorc; https://game-icons.net/1x1/lorc/crown.html ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ ; removed background, recolored, rasterized to WebP.
