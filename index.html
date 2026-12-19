@@ -11,6 +11,9 @@
 <script>
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>{
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden && navigator.onLine) registration.update().catch(()=>{})
+    })
     if(!registration.active){
       navigator.serviceWorker.ready.then(()=>{
         const notice=document.createElement('output')
@@ -26,7 +29,7 @@ if('serviceWorker' in navigator){
 :root{font:900 18px/1.3 "Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif;color:#fff;background:#101c30;--gold:#ffca58;--ink:#2e1b24}
 body,h1,h2,h3{margin:0}
 body{overflow:hidden;user-select:none}
-main{height:100vh;height:100dvh;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:radial-gradient(ellipse at 50% 40%,#40829a,#152a48 72%);padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));overflow:hidden}
+main{height:100vmin;height:100dvmin;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2dvmin;background:radial-gradient(ellipse at 50% 40%,#40829a,#152a48 72%);padding:max(12px,var(--safe-top)) 14px max(16px,var(--safe-bottom));overflow:hidden}
 button,input{font:inherit;color:var(--ink);border-radius:20px;padding:10px 16px;min-height:46px}
 button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5em;border:3px solid #49251b;outline:2px solid #ffd57b;background:linear-gradient(#fffde4,#ffe3ab);box-shadow:inset 0 3px white,inset 0 -4px #da9856,0 5px 0 #562419,0 8px 12px #0006;touch-action:manipulation;transition:filter .15s,translate .1s}
 button:active{translate:0 3px;filter:brightness(.95)}
@@ -36,66 +39,65 @@ button:disabled{cursor:default}
 svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.4}
 .round{width:48px;height:48px;padding:8px;border-radius:50%;background:#15223ee6;color:white;border:2px solid #fff5ce;outline:0;box-shadow:0 3px 6px #09101c80,inset 0 -4px #0004;flex-shrink:0}
 .round img{width:100%;height:100%;object-fit:contain}
-.home>.round,.versus>.round{position:absolute;top:max(20px,env(safe-area-inset-top));right:20px}
+.home>.round,.versus>.round{position:absolute;top:max(20px,var(--safe-top));right:20px}
 .versus>.round{left:20px}
 .home,.battle{background-size:100% auto;background-position:center 27%;background-repeat:no-repeat;background-color:#172035}
-.home{justify-content:end;padding-bottom:max(5dvh,env(safe-area-inset-bottom))}
+.home{justify-content:end;padding-bottom:max(5dvmin,var(--safe-bottom))}
 .home:before,.battle:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c142533,transparent 32%,#11172b40 54%,#090f24e6),radial-gradient(ellipse,#0000 48%,#0c152755)}
-.menu{display:grid;justify-items:center;width:min(92%,390px);gap:clamp(12px,2dvh,22px)}
-h1{font-size:min(8.7vh,14vw,87px);font-weight:1000;line-height:1.06;text-align:center;transform:rotate(-5deg);margin:0 0 3dvh;letter-spacing:-.08em;filter:drop-shadow(0 .08em 0 #451e1d) drop-shadow(0 .04em 0 #ffce56) drop-shadow(0 .08em .06em #0008);white-space:nowrap}
+.menu{display:grid;justify-items:center;width:min(92%,390px);gap:clamp(12px,2dvmin,22px)}
+h1{font-size:min(8.7dvmin,14dvmax,87px);font-weight:1000;line-height:1.06;text-align:center;transform:rotate(-5deg);margin:0 0 3dvmin;letter-spacing:-.08em;filter:drop-shadow(0 .08em 0 #451e1d) drop-shadow(0 .04em 0 #ffce56) drop-shadow(0 .08em .06em #0008);white-space:nowrap}
 h1 span{display:block;color:#ffde58;-webkit-text-stroke:.16em #351d21;paint-order:stroke fill;text-shadow:0 -.04em #fff6ad,0 .055em #ef8621}
 h1 span+span{font-size:1.23em;color:#ff762b;text-shadow:0 -.04em #ffcb5b,0 .055em #ce381a;letter-spacing:.015em}
 h1 span+span:before,h1 span+span:after{content:"✦";display:inline-block;font-size:.52em;vertical-align:middle;margin:0 .32em;color:#ffe478}
-.menu button{width:100%;justify-content:space-between;font-size:clamp(14px,min(4.6vw,2.55dvh),21px);height:clamp(48px,7.8dvh,72px);border-radius:100px;letter-spacing:.01em}
+.menu button{width:100%;justify-content:space-between;font-size:clamp(14px,min(4.6dvmax,2.55dvmin),21px);height:clamp(48px,7.8dvmin,72px);border-radius:100px;letter-spacing:.01em}
 .menu button svg:first-child{margin-left:.25em;color:#853928}
 .menu button svg:last-child{width:1em;stroke-width:3}
-button.primary{background:linear-gradient(#ff8e3c,#f44126 62%,#df271f);color:white;text-shadow:0 3px #9a231d;font-size:min(8vw,4dvh,34px);box-shadow:inset 0 3px #ffcf7b,inset 0 -5px #af1c1c,0 5px 0 #562419,0 9px 15px #0007;border-radius:100px;height:clamp(56px,10dvh,90px);width:min(92vw,390px);letter-spacing:.08em}
+button.primary{background:linear-gradient(#ff8e3c,#f44126 62%,#df271f);color:white;text-shadow:0 3px #9a231d;font-size:min(8dvmax,4dvmin,34px);box-shadow:inset 0 3px #ffcf7b,inset 0 -5px #af1c1c,0 5px 0 #562419,0 9px 15px #0007;border-radius:100px;height:clamp(56px,10dvmin,90px);width:min(92dvmax,390px);letter-spacing:.08em}
 .menu button.primary svg:first-child{color:#fff8ce}
-@media(max-aspect-ratio:3/4){.home{background-size:100% 82%;background-position:top}.home:before{background:linear-gradient(transparent 35%,#11192e88 62%,#11192e 82%)}}
-@media(max-height:530px){.home{padding-bottom:10px}.menu{gap:10px}h1{font-size:7vh;margin-bottom:1vh}.menu button{min-height:40px;height:40px}.menu button.primary{height:48px}}
+@media(max-height:530px),(max-width:530px){.home{padding-bottom:10px}.menu{gap:10px}h1{font-size:7dvmin;margin-bottom:1dvmin}.menu button{min-height:40px;height:40px}.menu button.primary{height:48px}}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,650px)}
-header h3{flex:1;text-align:center;font-size:min(5vw,22px)}
-.dots{display:flex;gap:min(1.5vw,10px);position:absolute;left:50%;translate:-50%}
-.dots i{border-radius:50%;width:min(4vw,20px);aspect-ratio:1;background:#142843;border:2px solid #fff9}
+header h3{flex:1;text-align:center;font-size:min(5dvmax,22px)}
+.dots{display:flex;gap:min(1.5dvmax,10px);position:absolute;left:50%;translate:-50%}
+.dots i{border-radius:50%;width:min(4dvmax,20px);aspect-ratio:1;background:#142843;border:2px solid #fff9}
 .dots .done{background:var(--gold)}
 .dots .current{background:white;box-shadow:0 0 12px #fbc563}
 .create,.history,.hall,.reserve{justify-content:start}
-.preview,.pair{display:flex;height:18dvh;max-height:200px;width:min(100%,540px);align-items:center;justify-content:center}
+.preview,.pair{display:flex;height:18dvmin;max-height:200px;width:min(100%,540px);align-items:center;justify-content:center}
 .preview>*,.pair>*{width:50%;height:100%;position:relative;text-align:center}
 .egg img,.champ canvas,.tile img{width:100%;height:100%;object-fit:contain}
-.egg b{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(10deg);font:bold 9vh sans-serif;text-shadow:0 2px 5px #000;-webkit-text-stroke:2px var(--ink)}
+.egg b{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(10deg);font:bold 9dvmin sans-serif;text-shadow:0 2px 5px #000;-webkit-text-stroke:2px var(--ink)}
 .champ{background:none;outline:none;box-shadow:none;border:none;padding:0}
 .champ img{position:absolute;width:64px;right:0;bottom:0;background:#ffe3a9;border-radius:16px}
 .tiles,.rows{width:min(100%,650px);overflow:auto;padding:8px 6px 25px;overscroll-behavior:contain;scrollbar-width:thin;flex:1;min-height:0}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 9px;align-content:start}
 .tile{aspect-ratio:1;min-width:0;width:100%;padding:5%;border-radius:18%;background:radial-gradient(#fff,#e4f1fa);border:2px solid white;outline:0;box-shadow:0 4px #91aabc,0 6px 4px #10203788;font-size:32px}
 .pair{width:min(100%,940px);height:auto;max-height:none;position:relative}
-.pair>b{position:absolute;width:auto;height:auto;font:italic 1000 min(9vw,64px) sans-serif;color:#ffd350;text-shadow:0 3px 0 #902a1e,0 5px 12px #0008;top:35%}
-.fighter{text-align:center;width:min(80vw,480px,48vh)}
+.pair>b{position:absolute;width:auto;height:auto;font:italic 1000 min(9dvmax,64px) sans-serif;color:#ffd350;text-shadow:0 3px 0 #902a1e,0 5px 12px #0008;top:35%}
+.fighter{text-align:center;width:min(80dvmax,480px,48dvmin)}
 .fighter canvas{display:block;width:100%;height:auto;}
-.fighter strong{display:block;font-size:min(6vw,4vh,32px);overflow-wrap:anywhere;text-shadow:0 3px 3px #0006}
-.pair .fighter{width:50%;max-width:46vh}
-.pair strong{font-size:clamp(14px,4vw,25px)}
+.fighter strong{display:block;font-size:min(6dvmax,4dvmin,32px);overflow-wrap:anywhere;text-shadow:0 3px 3px #0006}
+.pair .fighter{width:50%;max-width:46dvmin}
+.pair strong{font-size:clamp(14px,4dvmax,25px)}
 .badges{display:flex;justify-content:center;min-height:28px}
-.badges img{width:min(7vw,32px);height:min(7vw,32px)}
+.badges img{width:min(7dvmax,32px);height:min(7dvmax,32px)}
 .battle{background-size:cover;background-position:center}
 .battle:before{background:#1016203b}
-.battle canvas{height:auto;max-width:64vh;}
-#hit{position:absolute;width:min(40vw,30vh);pointer-events:none}
+.battle canvas{height:auto;max-width:64dvmin;}
+#hit{position:absolute;width:min(40dvmax,30dvmin);pointer-events:none}
 .birth,.victory{background:repeating-conic-gradient(#fff1 0deg 9deg,transparent 9deg 18deg),radial-gradient(#ffeaa8,#ed952e 50%,#af3021)}
 .birth:has(.shake){background:radial-gradient(white,#ffe996 30%,#e5832b 80%)}
-.shake{width:min(60vw,34vh);animation:shake .22s infinite alternate,glow 2.2s both}
+.shake{width:min(60dvmax,34dvmin);animation:shake .22s infinite alternate,glow 2.2s both}
 .birth section,.victory .fighter{animation:appear .45s ease-out}
-h2{font-size:min(9vw,7vh);text-shadow:0 4px #7a2f13}
+h2{font-size:min(9dvmax,7dvmin);text-shadow:0 4px #7a2f13}
 @keyframes shake{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-10%)}}
 @keyframes glow{75%{opacity:1}100%{opacity:.15}}
 @keyframes appear{from{opacity:0;transform:scale(.5)}}
 .row{background:#fff4dd;color:#322333;border-radius:20px;margin-bottom:12px;padding:6px}
 .row button{box-shadow:none;outline:none;background:none;border:0;padding:4px}
-.row button:first-child{flex:1;font-size:min(4vw,20px);justify-content:start;overflow-wrap:anywhere}
+.row button:first-child{flex:1;font-size:min(4dvmax,20px);justify-content:start;overflow-wrap:anywhere}
 .row canvas{width:32%;max-width:120px}
-footer{font-size:min(4vw,18px)}
-dialog{background:#193352;color:white;border:3px solid var(--gold);border-radius:28px;max-width:94vw;text-align:center}
+footer{font-size:min(4dvmax,18px)}
+dialog{background:#193352;color:white;border:3px solid var(--gold);border-radius:28px;max-width:94dvmax;text-align:center}
 dialog::backdrop{background:#061324ae}
 dialog button{margin:14px auto}
 input{max-width:100%;user-select:text}
@@ -107,80 +109,79 @@ input{max-width:100%;user-select:text}
 .tile img{position:absolute;inset:5%;width:90%;height:90%}
 .tiles{container-type:inline-size}
 .tile{height:calc((100cqw - 27px)/4)}
-pre{font:14px/1.7 sans-serif;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-width:650px;max-height:60dvh;overflow:auto;user-select:text}
-.history h3{font-size:min(4.3vw,20px)}
+pre{font:14px/1.7 sans-serif;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-width:650px;max-height:60dvmin;overflow:auto;user-select:text}
+.history h3{font-size:min(4.3dvmax,20px)}
 output{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#132539ed;border:1px solid #f8ce72;border-radius:30px;padding:10px 16px;font-size:14px;white-space:nowrap;pointer-events:none}
-.battle #hit{top:50%;translate:-50% -50%;max-height:42dvh;object-fit:contain}
+.battle #hit{top:50%;translate:-50% -50%;max-height:42dvmin;object-fit:contain}
 .confetti{position:absolute;top:-18px;pointer-events:none;width:8px;height:14px;z-index:2;border-radius:2px}
 .award{display:flex;align-items:center;justify-content:center;gap:12px;transform:rotate(-4deg)}
-.cup{width:min(15vw,10dvh);filter:drop-shadow(0 3px #6e3912)}
-.victory h2{color:#fffae5;font-size:min(12vw,8dvh);font-weight:1000;letter-spacing:.06em;-webkit-text-stroke:.14em #692d10;paint-order:stroke fill;text-shadow:0 .09em #f99125,0 .17em #692d10}
+.cup{width:min(15dvmax,10dvmin);filter:drop-shadow(0 3px #6e3912)}
+.victory h2{color:#fffae5;font-size:min(12dvmax,8dvmin);font-weight:1000;letter-spacing:.06em;-webkit-text-stroke:.14em #692d10;paint-order:stroke fill;text-shadow:0 .09em #f99125,0 .17em #692d10}
 .victory .fighter strong,.birth .fighter strong{width:fit-content;max-width:100%;margin:auto;padding:5px 16px;background:#552422ef;border-radius:24px;border:2px solid #ffe381}
 .victory .badges{width:fit-content;margin:8px auto 0;border-radius:40px;padding:3px 12px;background:#57291e;border:2px solid #ffc556;gap:4px}
-.victory .badges img{width:min(9vw,5dvh);height:min(9vw,5dvh)}
+.victory .badges img{width:min(9dvmax,5dvmin);height:min(9dvmax,5dvmin)}
 .victory.gold{background:repeating-conic-gradient(#fff1 0deg 8deg,transparent 8deg 16deg),radial-gradient(ellipse,#ffffed 0%,#ffdf69 35%,#e39516 64%,#823819)}
-.gold h2{color:#fff190;font-size:min(9vw,7dvh)}
-.gold .fighter{width:min(78vw,40dvh)}
+.gold h2{color:#fff190;font-size:min(9dvmax,7dvmin)}
+.gold .fighter{width:min(78dvmax,40dvmin)}
 .gold .fighter canvas{background:radial-gradient(circle,#fff8dd80 45%,#fff5b0 46%,#ffd12b 48%,transparent 49%)}
 .gold button[data-act=copy]{min-height:44px;padding:4px 24px}
-@media(max-height:550px){
+@media(max-height:550px),(max-width:550px){
  .victory{gap:6px}
- .victory .fighter{width:32dvh}
- .victory .fighter strong{font-size:16px;padding:2px 8px;width:max-content;max-width:85vw;position:relative;left:50%;transform:translateX(-50%)}
+ .victory .fighter{width:32dvmin}
+ .victory .fighter strong{font-size:16px;padding:2px 8px;width:max-content;max-width:85dvmax;position:relative;left:50%;transform:translateX(-50%)}
  .victory .badges{margin-top:4px;padding:2px 6px}
  .victory .badges img{width:16px;height:16px}
  .victory .primary{height:45px;min-height:42px}
  .gold button[data-act=copy]{position:absolute;right:8%;top:50%}
- .versus .fighter{max-width:40dvh}
+ .versus .fighter{max-width:40dvmin}
 }
 @media(prefers-reduced-motion:reduce){.shake,.birth section,.victory .fighter{animation:none}}
 
-/* Wide play field. The portrait fallback stays usable with rotation lock. */
-main{background-position:center;background-size:cover;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+/* Wide play field. Both physical orientations use the same logical dimensions. */
+main{background-position:center;background-size:cover;padding-inline:max(14px,var(--safe-left)) max(14px,var(--safe-right))}
 .home{background-size:cover;background-position:center}
-.home>.round{right:max(16px,env(safe-area-inset-right));z-index:4}
-@media(orientation:landscape){
- .home{justify-content:center;padding-block:2dvh}
- .menu{width:clamp(237px,34vw,440px);gap:clamp(9px,3dvh,24px)}
+.home>.round{right:max(16px,var(--safe-right));z-index:4}
+
+ .home{justify-content:center;padding-block:2dvmin}
+ .menu{width:clamp(237px,34dvmax,440px);gap:clamp(9px,3dvmin,24px)}
  .home:before{background:radial-gradient(ellipse 31% 95%,#08102895,transparent),linear-gradient(transparent 65%,#050c2159)}
- h1{font-size:min(6vw,11dvh,90px);margin-bottom:4dvh}
- .menu button{height:clamp(38px,12dvh,68px);font-size:clamp(13px,4dvh,22px);padding:3px 14px;min-height:36px}
- .menu button.primary{height:clamp(44px,15dvh,83px);font-size:min(6dvh,32px)}
- .history,.hall,.reserve{padding-block:8px max(9px,env(safe-area-inset-bottom))}
+ h1{font-size:min(6dvmax,11dvmin,90px);margin-bottom:4dvmin}
+ .menu button{height:clamp(38px,12dvmin,68px);font-size:clamp(13px,4dvmin,22px);padding:3px 14px;min-height:36px}
+ .menu button.primary{height:clamp(44px,15dvmin,83px);font-size:min(6dvmin,32px)}
+ .history,.hall,.reserve{padding-block:8px max(9px,var(--safe-bottom))}
  .history header,.hall header,.history footer,.history .rows,.hall .rows{width:min(95%,1050px)}
  .history .rows,.hall .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
  .row{margin:0;min-width:0}
- .row button:first-child{font-size:min(2.5vw,21px)}
- .pair{width:93vw;justify-content:space-around}
- .versus .fighter{max-width:min(62dvh,41vw)}
- .versus .fighter canvas{max-height:48dvh;object-fit:contain}
- .versus .round{top:9px;left:max(10px,env(safe-area-inset-left))}
- .versus .primary,.victory .primary{height:14dvh;min-height:42px;padding:3px;font-size:min(6dvh,34px);width:min(40vw,380px)}
- .pair strong{font-size:min(6dvh,28px)}
+ .row button:first-child{font-size:min(2.5dvmax,21px)}
+ .pair{width:93dvmax;justify-content:space-around}
+ .versus .fighter{max-width:min(62dvmin,41dvmax)}
+ .versus .fighter canvas{max-height:48dvmin;object-fit:contain}
+ .versus .round{top:9px;left:max(10px,var(--safe-left))}
+ .versus .primary,.victory .primary{height:14dvmin;min-height:42px;padding:3px;font-size:min(6dvmin,34px);width:min(40dvmax,380px)}
+ .pair strong{font-size:min(6dvmin,28px)}
  .badges{min-height:0}
- .badges img{width:min(6dvh,40px);height:auto;filter:drop-shadow(0 2px 2px #371c08)}
- .birth .fighter,.recall .fighter{width:min(86dvh,76vw)}
- .birth .shake{width:55dvh}
- .birth .fighter strong,.victory .fighter strong{font-size:min(5dvh,36px)}
- .victory,.victory.gold{display:grid;grid-template-columns:52% 44%;grid-auto-rows:max-content;justify-items:center;align-content:center;gap:5dvh 0}
- .victory .fighter,.victory.gold .fighter{grid-column:1;grid-row:1/4;width:min(48vw,75dvh)}
+ .badges img{width:min(6dvmin,40px);height:auto;filter:drop-shadow(0 2px 2px #371c08)}
+ .birth .fighter,.recall .fighter{width:min(86dvmin,76dvmax)}
+ .birth .shake{width:55dvmin}
+ .birth .fighter strong,.victory .fighter strong{font-size:min(5dvmin,36px)}
+ .victory,.victory.gold{display:grid;grid-template-columns:52% 44%;grid-auto-rows:max-content;justify-items:center;align-content:center;gap:5dvmin 0}
+ .victory .fighter,.victory.gold .fighter{grid-column:1;grid-row:1/4;width:min(48dvmax,75dvmin)}
  .victory .award,.victory button{grid-column:2}
  .victory .award{align-self:end}
  .gold button[data-act=copy]{position:static}
  .victory .primary{align-self:start}
- .victory .badges img{height:6dvh;width:6dvh}
- dialog .fighter{width:47dvh;margin:auto}
-}
+ .victory .badges img{height:6dvmin;width:6dvmin}
+ dialog .fighter{width:47dvmin;margin:auto}
 .create:before,.reserve:before,.recall:before{content:'';position:absolute;inset:0;background:linear-gradient(#07112455,#06102312 52%,#02102470);z-index:-1}
-.create{flex-direction:row;gap:1vw;padding-block:0}
+.create{flex-direction:row;gap:1dvmax;padding-block:0}
 .bench{width:46%;height:100%;position:relative;display:flex;align-items:center;justify-content:space-evenly}
-.bench header{position:absolute;top:max(9px,env(safe-area-inset-top));left:0;justify-content:flex-start;z-index:2}
+.bench header{position:absolute;top:max(9px,var(--safe-top));left:0;justify-content:flex-start;z-index:2}
 .bench .round,.send{color:#fff;background:linear-gradient(#166992,#092743);box-shadow:inset 0 -4px #051632,0 4px 8px #0008;border:2px solid #9eeeff}
 .bench [data-act=reserve],.send{color:#13263a;background:linear-gradient(#fff8bc,#ffbd42);border-color:#fffacf;box-shadow:inset 0 -4px #c27820,0 4px 8px #0008}
 .bench svg{width:29px;height:29px}
 .tiles{width:auto;height:94%;padding:10px 12px 22px;background:#051629bd;border:2px solid #7fd7e599;border-radius:22px;box-shadow:inset 0 0 15px #0009,0 6px 18px #0006;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tile{height:calc((100cqw - 36px)/5)}
-.tube{position:relative;width:min(43%,40dvh);height:71%;margin-top:6dvh;flex-shrink:0;filter:drop-shadow(0 8px 9px #0008)}
+.tube{position:relative;width:min(43%,40dvmin);height:71%;margin-top:6dvmin;flex-shrink:0;filter:drop-shadow(0 8px 9px #0008)}
 .glass{position:absolute;inset:0;overflow:hidden;border-radius:45% / 9%;border:3px solid #b2f7ff;background:linear-gradient(90deg,#2babca88,#66d2e122 25%,#03193466 60%,#5fceebaa);box-shadow:inset 0 0 21px #73e8ff,0 0 12px #5fd9ff88}
 .glass:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 6%,#ffffff87 9%,#fff1 14%,transparent 26%,transparent 75%,#fff4 88%,transparent 93%);pointer-events:none}
 .tube:before,.tube:after,.reserve .row:before,.reserve .row:after{content:'';position:absolute;left:-5%;width:110%;height:13%;border-radius:50% / 32%;background:linear-gradient(#182739 8%,#0000 10% 35%,#0b2139 37% 42%,#70fff5 44% 53%,#0f273e 55% 62%,#0000 65% 87%,#1c3042 90%),linear-gradient(90deg,#243e59,#c9e9ee 17%,#53748c 40%,#12243c 74%,#a0c1cc 96%,#132338);box-shadow:0 3px 4px #011625bd,inset 0 2px #ffffff99;z-index:1}
@@ -191,9 +192,9 @@ main{background-position:center;background-size:cover;padding-inline:max(14px,en
 .fluid i{position:absolute;bottom:-10px;width:8px;height:8px;border:1px solid white;border-radius:50%;box-shadow:inset 2px 1px #fff;animation:bubble 2.6s linear infinite}
 @keyframes bubble{to{bottom:95%;opacity:0}}
 .egg{position:absolute;width:76%;height:52%;left:12%;bottom:calc(10% + var(--level)*.28);transition:bottom .56s ease;filter:drop-shadow(0 5px 5px #00254277)}
-.egg b{font-size:min(8dvh,6vw);color:#ffec81}
+.egg b{font-size:min(8dvmin,6dvmax);color:#ffec81}
 .lamps{position:absolute;display:flex;flex-direction:column-reverse;justify-content:space-evenly;align-items:center;right:-8%;top:9%;width:18%;height:82%;border:2px solid #93b9c7;border-radius:40px;background:linear-gradient(90deg,#4c6879,#0d1929,#36485b);box-shadow:0 3px 6px #0018}
-.lamps i{width:min(75%,5dvh);aspect-ratio:1;border-radius:50%;background:#122538;box-shadow:inset 1px 2px 4px #000,0 1px 1px #b9e5ff}
+.lamps i{width:min(75%,5dvmin);aspect-ratio:1;border-radius:50%;background:#122538;box-shadow:inset 1px 2px 4px #000,0 1px 1px #b9e5ff}
 .lamps .done{background:radial-gradient(circle at 32% 24%,white,var(--c) 45%);box-shadow:0 0 9px var(--c)}
 .full .glass{box-shadow:0 0 30px #fff,0 0 60px #58fff9}
 .spark{position:absolute;left:0;top:0;z-index:8;pointer-events:none;width:19px;height:19px;box-shadow:0 0 16px #fff;border-radius:50%}
@@ -210,7 +211,7 @@ main{background-position:center;background-size:cover;padding-inline:max(14px,en
 .reserve header h3{text-shadow:0 2px 4px black}
 .reserve .rows{display:flex;align-items:center;width:96%;padding:12px 3%;gap:5%;scroll-snap-type:x proximity}
 .reserve .rows p{margin:auto;text-shadow:0 2px 4px black}
-.reserve .row{position:relative;flex:none;width:min(27vw,43dvh);height:79%;margin:0;scroll-snap-align:center;border:2px solid #96eeff;border-radius:13%;background:linear-gradient(90deg,#62e5ff88,#08243bbe 28%,#103954bd 70%,#3de6ff88);box-shadow:inset 0 0 16px #8dfbff,0 0 18px #018bab}
+.reserve .row{position:relative;flex:none;width:min(27dvmax,43dvmin);height:79%;margin:0;scroll-snap-align:center;border:2px solid #96eeff;border-radius:13%;background:linear-gradient(90deg,#62e5ff88,#08243bbe 28%,#103954bd 70%,#3de6ff88);box-shadow:inset 0 0 16px #8dfbff,0 0 18px #018bab}
 .reserve .row button{flex-direction:column;color:white;text-shadow:0 2px 4px #000;justify-content:center;gap:0;padding:0;height:100%}
 .reserve .row canvas{width:98%;max-width:none;height:61%;object-fit:contain}
 .reserve .badges{background:#0e233adb;border-radius:18px}
@@ -223,7 +224,7 @@ main{background-position:center;background-size:cover;padding-inline:max(14px,en
 @keyframes lift{from{transform:translateY(100%)}}
 @keyframes beam{from{opacity:0;transform:scaleX(.04);filter:brightness(6)}}
 .battle:before{background:#091b32a3;backdrop-filter:blur(3px) saturate(.6);-webkit-backdrop-filter:blur(3px) saturate(.6)}
-.battle .pair{width:min(100vw,200dvh);height:min(44.444vw,88.888dvh);flex-shrink:0}
+.battle .pair{width:min(100dvmax,200dvmin);height:min(44.444dvmax,88.888dvmin);flex-shrink:0}
 .battle .pair canvas{position:absolute;left:25%;width:50%;height:100%;max-width:none;translate:-50% 0;filter:drop-shadow(0 0 3px #fffa) drop-shadow(0 6px 6px #0007)}
 .battle .pair #m1{left:75%}
 .battle .pair .wide{width:150%;height:300%;margin-bottom:-44.444%;filter:none}
@@ -234,28 +235,14 @@ main{background-position:center;background-size:cover;padding-inline:max(14px,en
 .blast i{position:absolute;translate:-50% -50%;width:4vmin;height:4vmin;clip-path:polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%)}
 .blast .puff{width:11vmin;height:11vmin;border-radius:50%;clip-path:none}
 @keyframes shock{from{transform:scale(.1)}to{transform:scale(1.85);opacity:0}}
-@media(orientation:portrait){
- .create{flex-direction:column;padding-block:max(9px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
- .bench{width:100%;height:36%;padding-left:12%}
- .bench header{flex-direction:column;width:auto}
- .tube{width:min(28vw,15dvh);height:78%;margin:0}
- .egg b{font-size:5dvh}
- .tiles{width:100%;height:auto;grid-template-columns:repeat(4,minmax(0,1fr))}
- .tile{height:calc((100cqw - 27px)/4)}
- .send{bottom:-3%}
- .reserve .row{width:57vw;height:53%}
- .home{background-size:100% auto;background-position:center 16%}
- .home:before{background:linear-gradient(transparent 28%,#101d35 50%)}
- .home:after{content:'↻ よこに して あそぼう';position:absolute;top:max(22px,env(safe-area-inset-top));left:12px;font-size:15px;text-shadow:0 1px 3px #000}
-}
+
 @media(prefers-reduced-motion:reduce){
  .blast,.spark,.doors:before,.doors:after{display:none}
  .fluid i,.sending .champ,.sending .gate,.beam .fighter,.lift .fighter{animation:none}
 }
-@media(orientation:landscape){
- .menu button[data-act=history]{font-size:clamp(12px,1.85vw,22px);white-space:nowrap;gap:.1em}
+
+ .menu button[data-act=history]{font-size:clamp(12px,1.85dvmax,22px);white-space:nowrap;gap:.1em}
  .menu button[data-act=history] svg{flex-shrink:0}
-}
 
 .bay{width:55%;height:96%}
 .bay .gate,.bay .champ{position:absolute;inset:15% 3% 17% 0;width:auto;height:auto}
@@ -264,16 +251,38 @@ main{background-position:center;background-size:cover;padding-inline:max(14px,en
 .bay .champ canvas{position:absolute;top:85%;left:0;width:100%;height:auto;max-height:82%;object-fit:contain}
 .champ .badges{position:absolute;left:50%;transform:translateX(-50%);top:1%;background:#10253ad9;border-radius:30px;padding:2px 8px}
 .champ .badges:empty{display:none}
-.champ .badges img{position:static;background:none;width:min(5dvh,34px);height:auto}
-.bench:has(.bay) .tube{width:min(39%,38dvh)}
+.champ .badges img{position:static;background:none;width:min(5dvmin,34px);height:auto}
+.bench:has(.bay) .tube{width:min(39%,38dvmin)}
 .bay .send{bottom:1%;z-index:2}
 .sending .gate:before,.sending .gate:after{content:'';position:absolute;inset:0 50% 0 0;background:linear-gradient(90deg,#1b2d47,#4d7793,#081a2e);border:2px solid cyan;animation:openDoor .52s .23s reverse both}
 .sending .gate:after{inset:0 0 0 50%;--slide:101%}
 .sending .gate{animation:none}
-@media(orientation:portrait){
- .bay .gate,.bay .champ{inset:2% 5% 19% 0}
- .bay .send{bottom:-5%}
+
+
+/* One landscape playfield. Portrait rotates clockwise, including top-layer UI. */
+:root{
+ --safe-top:env(safe-area-inset-top,0px);
+ --safe-right:env(safe-area-inset-right,0px);
+ --safe-bottom:env(safe-area-inset-bottom,0px);
+ --safe-left:env(safe-area-inset-left,0px);
+ overflow:hidden;
 }
+main{width:100dvmax}
+dialog{max-height:92dvmin;overflow:auto}
+@media(orientation:portrait){
+ :root{
+  --safe-top:env(safe-area-inset-right,0px);
+  --safe-right:env(safe-area-inset-bottom,0px);
+  --safe-bottom:env(safe-area-inset-left,0px);
+  --safe-left:env(safe-area-inset-top,0px);
+ }
+ main{position:fixed;inset:0 auto auto 0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+ dialog{position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg);width:max-content}
+ output{left:auto;right:16px;top:50%;transform-origin:right top;transform:rotate(90deg) translateX(50%)}
+}
+.heartbeat{position:absolute;top:46%;translate:-50% -50%;width:56dvmin;aspect-ratio:1;height:auto;border:1.2dvmin solid var(--pulse-color);border-radius:50%;box-shadow:0 0 18px var(--pulse-color),inset 0 0 18px var(--pulse-color);animation:pulse-wave .8s ease-out both}
+@keyframes pulse-wave{from{transform:scale(.38);opacity:.95}to{transform:scale(1.5);opacity:0}}
+.battle .blast{z-index:2}
 </style>
 <main id="game"><p>よみこみちゅう…</p></main>
 <dialog id="message"></dialog>
@@ -837,11 +846,12 @@ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const pick=a=>a[Math.floor(Math.random()*a.length)]
 function choreography(){
   const beats=[0,1.34,2.25,3.14,4.42,5.51,6.23,7.06,8.38,9.04,10]
+  const spins=[pick([0,2]),pick([3,5]),pick([6,8]),9]
   const first=Math.random()<.5?0:1
   return beats.slice(1).map((end,i)=>({
     start:beats[i],end,side:(first+i)%2,
-    mode:reduced()?0:pick(i===9?[3,6]:[1,2,3,6,7,8]),
-    reach:reduced()?13:32+Math.random()*10,
+    mode:reduced()?0:spins.includes(i)?7:pick([1,2,3,6,8]),
+    reach:reduced()?13:42+Math.random()*9,
     rotation:Math.floor(Math.random()*360)
   }))
 }
@@ -853,8 +863,10 @@ function strike(beat,t){
   const recoil=Math.sin(hit*Math.PI)
   return {
     progress,
-    advance:beat.reach*approach**3,
-    recoil:reduced()?0:recoil*9,
+    advance:beat.reach*approach**2.6,
+    lift:reduced()?0:approach**2*(beat.mode===7?9:3),
+    spin:Math.min(1,progress/.68),
+    recoil:reduced()?0:recoil*12,
     impact:recoil,
     shake:reduced()?0:recoil*Math.sin(hit*4*Math.PI)*3
   }
@@ -872,8 +884,8 @@ function celebrate(main,hall){
     const drift=Math.random()*120-60
     const effect=piece.animate([
       {transform:'translate(0,0) rotate(0deg)'},
-      {transform:'translate('+drift+'px,54dvh) rotate(285deg) rotateY(360deg)'},
-      {transform:'translate('+(-drift)+'px,110dvh) rotate(590deg) rotateY(720deg)'}
+      {transform:'translate('+drift+'px,54dvmin) rotate(285deg) rotateY(360deg)'},
+      {transform:'translate('+(-drift)+'px,110dvmin) rotate(590deg) rotateY(720deg)'}
     ],{duration:2100+Math.random()*1900,delay:Math.random()*900})
     effect.onfinish=()=>piece.remove()
   }
@@ -894,6 +906,18 @@ function blast(container,side){
     fx.append(star)
     star.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}vmin,${Math.sin(a)*d}vmin) scale(${smoke?2.4:.55}) rotate(240deg)`,opacity:0}],{duration:900+Math.random()*1100,easing:'ease-out',fill:'both'})
   }
+}
+
+// The fourth downbeat triggers the explosion. Keep the same timing with sound off.
+const pulsePeriod=.88
+const countdownLength=3*pulsePeriod
+function pulseRing(pair,side,beat){
+  const ring=document.createElement('i')
+  ring.className='heartbeat'
+  ring.style.left=side?'75%':'25%'
+  ring.style.setProperty('--pulse-color',['#ffdf95','#ffae44','#ff7140'][beat])
+  pair.append(ring)
+  ring.onanimationend=()=>ring.remove()
 }
 ;
 // Schedule on the audio clock, independently of animation and save latency.
@@ -921,7 +945,7 @@ function soundtrack(){
     node.stop(at+d)
   }
   function pump(){
-    if(!enabled||!ctx||ctx.state!=='running'||document.hidden)return
+    if(track==='finish'||!enabled||!ctx||ctx.state!=='running'||document.hidden)return
     const fight=track==='battle'||track==='versus'
     const [tempo,key,tune]=songs[fight?'battle':track]||songs.reserve
     const tick=30/tempo
@@ -971,6 +995,16 @@ function soundtrack(){
       const f=[392,440,494,523,587,659,740,784][n]
       voice(f,.47,.24,'triangle')
       for(let i=0;i<3;i++)voice(f/3+i*30,.13,.12,'sine',t+i*.074,f*.87)
+    }else if(kind==='pulse'){
+      const strength=.29+.065*n
+      for(const delay of [0,.19]){
+        const gain=delay?strength*.62:strength
+        voice(138,.36,gain,'sine',t+delay,49)
+        voice(252,.19,gain*.45,'triangle',t+delay,110)
+      }
+    }else if(kind==='whoosh'){
+      voice(0,.34,.08)
+      voice(170,.33,.11,'triangle',t,680)
     }else if(kind==='boom'){
       voice(160,1.9,.55,'sine',t,32)
       voice(0,1.65,.29)
@@ -1102,23 +1136,41 @@ async function storeChamp(){
   await wait(930)
   await play()
 }
+const portraitViewport=matchMedia('(orientation: portrait)')
+const playfieldX=event=>portraitViewport.matches?event.clientY:event.clientX
+function centerInGame(element){
+  const rect=element.getBoundingClientRect(),field=main.getBoundingClientRect()
+  const x=rect.left+rect.width/2,y=rect.top+rect.height/2
+  return portraitViewport.matches?{x:y-field.top,y:field.right-x}:{x:x-field.left,y:y-field.top}
+}
+// Android browsers generally require a fullscreen user gesture for native lock.
+// CSS keeps the game playable when either request is unavailable or declined.
+async function preferLandscape(){
+  const orientation=window.screen.orientation
+  if(!/Android/i.test(navigator.userAgent)||!orientation?.lock)return
+  try{
+    if(document.fullscreenEnabled&&!document.fullscreenElement&&!matchMedia('(display-mode: standalone)').matches)
+      await document.documentElement.requestFullscreen()
+    await orientation.lock('landscape')
+  }catch{}
+}
 function enableSwipe(el){
   let start,dx=0
   el.onpointerdown=e=>{
     if(!e.isPrimary||busy||performance.now()<unlock)return
-    start=e.clientX
+    start=playfieldX(e)
     dx=0
     el.setPointerCapture(e.pointerId)
   }
   el.onpointermove=e=>{
     if(start===undefined||!e.isPrimary)return
-    dx=e.clientX-start
+    dx=playfieldX(e)-start
     el.style.transform='translateX('+Math.min(0,dx)+'px)'
   }
   el.onpointercancel=()=>{start=undefined;el.style.transform=''}
   el.onpointerup=async e=>{
     if(start===undefined||!e.isPrimary)return
-    dx=e.clientX-start
+    dx=playfieldX(e)-start
     start=undefined
     if(busy||dx>-Math.min(55,el.clientWidth*.25)){
       el.style.transform=''
@@ -1136,14 +1188,14 @@ async function selectPart(id,button){
   await save('pick',{id})
   music.sound('pick',n)
   const tube=$('.tube')
-  const a=button.getBoundingClientRect(),b=tube.getBoundingClientRect()
+  const a=centerInGame(button),b=centerInGame(tube)
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const spark=document.createElement('i')
     spark.className='spark'
     spark.style.background=lights[n]
     main.append(spark)
-    const anim=spark.animate([{transform:`translate(${a.x+a.width/2}px,${a.y+a.height/2}px)`},
-      {transform:`translate(${b.x+b.width/2}px,${b.y+b.height/2}px) scale(.5)`}],{duration:280,easing:'ease-in'})
+    const anim=spark.animate([{transform:`translate(${a.x}px,${a.y}px)`},
+      {transform:`translate(${b.x}px,${b.y}px) scale(.5)`}],{duration:280,easing:'ease-in'})
     anim.onfinish=()=>spark.remove()
   }
   tube.style.setProperty('--level',(n+1)*12.5+'%')
@@ -1216,15 +1268,19 @@ async function battle(){
   }
   await new Promise((done,fail)=>{
     const start=performance.now()
-    let last=-1,swelling=false,exploded=false
+    let last=-1,heart=-1,exploded=false,spinMove
     const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches
     function frame(now){
       try{
         const t=Math.max(0,(now-start)/1000)
-        if(t>=13.5) return done()
+        if(t>=10+countdownLength+2.5) return done()
         const move=beats.find(beat=>beat.end>t)
         if(move){
-          const {progress,advance,recoil,impact,shake}=strike(move,t)
+          const {progress,advance,recoil,impact,shake,lift,spin}=strike(move,t)
+          if(move.mode===7 && spinMove!==move){
+            spinMove=move
+            music.sound('whoosh')
+          }
           if(impact>0 && last!==move){
             last=move
             hit.src=move.effect.src
@@ -1239,36 +1295,51 @@ async function battle(){
           fighters.forEach((cv,i)=>{
             const attack=i===move.side
             const x=(attack?advance:-recoil)*(i?-1:1)
-            cv.style.transform='translateX('+x+'%)'
-            draws[i](cv,!!i,progress,attack?move.mode:0)
+            const y=attack?lift:quiet?0:impact*4
+            const tilt=quiet?0:(i?-1:1)*(attack?0:-impact*12)
+            cv.style.transform=`translate(${x}%,${-y}%) rotate(${tilt}deg)`
+            cv.style.zIndex=attack?'1':'0'
+            draws[i](cv,!!i,attack&&move.mode===7?spin:progress,attack?move.mode:0)
           })
         }else{
           hit.hidden=true
           const u=t-10,dead=fighters[loser],alive=fighters[1-loser]
-          if(!swelling){
-            swelling=true
-            music.sound('swell')
+          const sinceBoom=u-countdownLength
+          const beat=Math.floor(u/pulsePeriod)
+          if(heart<0)music.scene('finish')
+          if(beat<3 && beat!==heart){
+            heart=beat
+            music.sound('pulse',beat)
+            if(!quiet)pulseRing(pair,loser,beat)
+          }
+          if(sinceBoom>=0&&!exploded){
+            exploded=true
+            music.sound('boom')
+            blast(pair,loser)
             if(!quiet){
               dead.width=1620
               dead.height=1440
               dead.classList.add('wide')
             }
           }
-          if(u>=1&&!exploded){
-            exploded=true
-            music.sound('boom')
-            blast(pair,loser)
-          }
-          const shock=quiet?0:Math.max(0,1-Math.abs(u-1)*2)
+          const shock=quiet?0:Math.max(0,1-Math.abs(sinceBoom)*2)
           pair.style.transform='translateX('+(shock*Math.sin(80*u)*9)+'px)'
           alive.style.transform='translateX('+((loser?-1:1)*shock*6)+'%)'
-          draws[1-loser](alive,!loser,u/3.5)
+          draws[1-loser](alive,!loser,u/2.5)
           if(quiet){
-            dead.style.opacity=Math.max(0,1-u/2)
+            dead.style.opacity=Math.max(0,1-Math.max(0,sinceBoom)/2)
             draws[loser](dead,!!loser)
+          }else if(!exploded){
+            const phase=u%pulsePeriod
+            const thump=at=>Math.max(0,1-Math.abs(phase-at)/.11)**2
+            const pulse=thump(.1)+.6*thump(.29)
+            dead.style.transform='scale('+(1+pulse*(.07+.035*beat)+shock*.15)+')'
+            dead.style.filter='drop-shadow(0 0 '+(4+pulse*15)+'px #ffc85d) brightness('+(1+.32*pulse+shock)+')'
+            draws[loser](dead,!!loser,u/2.5)
           }else{
-            dead.style.transform='translateX('+(u<1?Math.sin(65*u)*1:0)+'%) scale('+(1+shock*.17)+')'
-            draws[loser](dead,!!loser,u,5)
+            dead.style.filter='none'
+            dead.style.transform='scale('+(1+shock*.15)+')'
+            draws[loser](dead,!!loser,1+sinceBoom,5)
           }
         }
         requestAnimationFrame(frame)
@@ -1407,6 +1478,7 @@ document.addEventListener('click',async e=>{
   if(e.detail && origin && Math.hypot(e.clientX-origin[0],e.clientY-origin[1])>12) return
   busy=true
   try{
+    if(scene==='home'&&button.dataset.act==='play')void preferLandscape()
     if(game){
       music.start(button.dataset.act==='sound'?!state().sound:state().sound)
       if(button.dataset.act!=='pick')tone()
