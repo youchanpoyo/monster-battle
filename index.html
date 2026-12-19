@@ -247,8 +247,15 @@ main{background-position:center;background-size:cover;padding-inline:max(14px,va
 .bay{width:55%;height:96%}
 .bay .gate,.bay .champ{position:absolute;inset:15% 3% 17% 0;width:auto;height:auto}
 .bay .gate{border-radius:17% 17% 9% 9%;background-size:100% 100%;border:2px solid #3c6472;box-shadow:0 6px 10px #0007;overflow:hidden}
-.bay .champ{filter:drop-shadow(0 3px 3px #041a3966)}
-.bay .champ canvas{position:absolute;top:85%;left:0;width:100%;height:auto;max-height:82%;object-fit:contain}
+.bay .champ{container-type:inline-size;filter:drop-shadow(0 3px 3px #041a3966)}
+.bay .champ canvas{position:absolute;top:82%;left:0;width:100%;height:auto;max-height:77%;object-fit:contain}
+.champ-name{position:absolute;top:85%;left:50%;translate:-50% 0;width:max-content;min-width:64%;max-width:100%;padding:3px 5%;border:2px solid #ffe392;border-radius:18px;color:white;background:linear-gradient(#1b4564,#081932);text-shadow:0 2px 2px #0009;box-shadow:0 3px 5px #01152888;font-size:min(10.5cqw,5dvmin,25px);line-height:1.2;letter-spacing:.01em;text-wrap:balance;pointer-events:none}
+.champ-name.long{font-size:min(12cqw,4dvmin,22px);padding-block:2px;line-height:1.1}
+.bay .champ:has(.long) canvas{top:78%;max-height:73%}
+.champ-name.long{top:80%}
+@media(max-height:320px),(max-width:320px){
+ .bay .gate,.bay .champ{bottom:20%}
+}
 .champ .badges{position:absolute;left:50%;transform:translateX(-50%);top:1%;background:#10253ad9;border-radius:30px;padding:2px 8px}
 .champ .badges:empty{display:none}
 .champ .badges img{position:static;background:none;width:min(5dvmin,34px);height:auto}
@@ -428,14 +435,21 @@ function trans(row,t,mode,head,scatter=0){let s=Math.sin(2*Math.PI*t),theta=2*Ma
  if(mode>=9&&mode<=12){
    const near=row.slot?.endsWith('Near')??false
    const arc=Math.sin(Math.PI*t)
-   const turn=360*t
-   const sweep=arc*arc
-   const nod=mode===11?turn:mode===12?32*s:18*s
-   if(row.cat==='ARM'){
-     if(mode===9||mode===12)ang=near?-turn:turn
-     else ang=(near?-1:1)*s*65
+   // Stagger each joint's wind-up and follow-through while ending at rest.
+   const spin=(start,end,turns=1)=>{
+     const p=clamp((t-start)/(end-start),0,1)
+     return 360*turns*(p-.55*Math.sin(2*Math.PI*p)/(2*Math.PI))
    }
-   if(row.cat==='LEG')ang=mode===10&&near?-turn:(near?-1:1)*s*(mode===10?48:19)
+   const sweep=arc*arc
+   const nod=mode===11?spin(.08,.88):mode===12?-spin(.14,.96):42*s
+   if(row.cat==='ARM'){
+     if(mode===9||mode===12)ang=near?-spin(0,.92,2):spin(.09,1,2)
+     else ang=near?spin(.12,.98):-spin(0,.82)
+   }
+   if(row.cat==='LEG'){
+     if(mode===10||mode===12)ang=near?-spin(.04,.78):spin(.22,1)
+     else ang=(near?-1:1)*s*52
+   }
    if(row.cat==='HEAD')ang=nod
    if(row.cat==='CROWN'&&!row.free&&head){
      const a=nod*Math.PI/180,x=row.x-head.x,y=row.y-head.y
@@ -443,9 +457,13 @@ function trans(row,t,mode,head,scatter=0){let s=Math.sin(2*Math.PI*t),theta=2*Ma
      dy=x*Math.sin(a)+y*Math.cos(a)-y
      ang=nod
    }
-   if(row.cat==='TAIL')ang=mode===12?turn:s*(mode===10?49:30)
-   if(row.cat==='BACK')ang=row.free?turn:(near?1:-1)*s*24
-   if(row.cat==='FLOAT'){ang=mode===12?-turn:32*s;dx=20*sweep;dy=-9*s}
+   if(row.cat==='TAIL')ang=mode===9?68*s:spin(.02,.9,mode===12?2:1)
+   if(row.cat==='BACK'){
+     if(row.free||mode===11||mode===12)ang=near?spin(.14,1):-spin(0,.86)
+     else ang=(near?1:-1)*Math.sin(2*theta)*48
+   }
+   if(row.cat==='FLOAT'){ang=-spin(0,1,mode===12?2:1);dx=28*sweep;dy=-14*s}
+   if(row.cat==='CROWN'&&row.free)ang=spin(.12,.96)
  }
  if(mode===2){sx=1+.14*s;sy=1-.11*s}
  if(mode===5){let f=Math.max(0,(t-.16)/.84),a=(scatter*(1+row.z)+row.z*2.399963+row.id.charCodeAt(row.id.length-1))%(Math.PI*2);dx=Math.cos(a)*f*100;dy=Math.sin(a)*f*80-28*f;ang=(row.z%2?1:-1)*f*190;alpha*=1-f;white=Math.min(1,t*6)}
@@ -881,7 +899,7 @@ function choreography(){
     const chain=quiet?[side*.45,1.75,3.5,5.25,7,8.75,10]:starts
     return chain.slice(1).map((end,i)=>({
       start:chain[i],end,side,
-      mode:quiet?0:i===chain.length-2?12:i%5===0?9:i%5===2?10:pick([9,10,11,12]),
+      mode:quiet?0:i===chain.length-2?12:i%5===0?9:i%5===2?10:i%5===3?11:pick([9,10,11,12]),
       reach:quiet?12:18+Math.random()*11,
       high:Math.random()>.5,
       rotation:Math.floor(Math.random()*360)
@@ -1148,7 +1166,10 @@ async function play(){
     <div class="bench">
       <header>${homeButton()}${!left||!step?round('reserve','door','ひかえしつ'):''}</header>
       ${left?`<div class="bay"><div class="gate"></div>
-        <button class="champ" data-act="champ" aria-label="ひかえしつに あずける">${canvas('champion')}${badges(left)}</button>
+        <button class="champ" data-act="champ" aria-label="${label(left)}を ひかえしつに あずける">
+          ${canvas('champion')}${badges(left)}
+          <strong class="champ-name${label(left).length>8?' long':''}">${label(left)}</strong>
+        </button>
         <button class="send" data-act="champ" aria-label="ひかえしつに あずける">${icon('back')}${icon('door')}</button></div>`:''}
       ${capsule(step,draft.egg)}
     </div><div class="tiles">${tiles(draft)}</div>`,lab)
