@@ -1,0 +1,4 @@
+.handover-*/
+monster-battle/node_modules/
+monster-battle/qa/output/
+.DS_Store
